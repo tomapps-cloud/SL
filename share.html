@@ -54,5 +54,7 @@ async function decode(c){
 })();
 const text='TOMLIST:'+code;
 async function cp(){try{await navigator.clipboard.writeText(text);return true}catch(e){return false}}
-document.getElementById('open').onclick=async()=>{await cp();location.href='tomapps://open?c='+text;};
+document.getElementById('open').onclick=async()=>{await cp();const PLAY='https://play.google.com/store/apps/details?id=com.tomapps.shoppinglist';
+  if(/Android/i.test(navigator.userAgent)){location.href='intent://open?c='+text+'#Intent;scheme=tomapps;package=com.tomapps.shoppinglist;S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';}
+  else{location.href='tomapps://open?c='+text;}};
 </script></body></html>
