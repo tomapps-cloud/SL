@@ -57,6 +57,6 @@ document.getElementById('open').onclick=async()=>{
   // a time marker (~t) tells the app this is a fresh tap on "Open in app"
   const tm=Date.now(),text='TOMLIST:'+code+'~t'+tm;
   await cp('TOMLIST:'+code+' ~t'+tm);const PLAY='https://play.google.com/store/apps/details?id=com.tomapps.shoppinglist';
-  if(/Android/i.test(navigator.userAgent)){location.href='intent://open?c='+text+'#Intent;scheme=tomapps;package=com.tomapps.shoppinglist;S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';}
+  if(/Android/i.test(navigator.userAgent)){location.href='intent://open?c='+text+'#Intent;scheme=tomapps;S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';}
   else{location.href='tomapps://open?c='+text;}};
 </script></body></html>
